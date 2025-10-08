@@ -1,0 +1,84 @@
+:root {
+    /* Paleta de cores principal (modo claro) */
+    --primary: #A8D5BA;
+    /* Verde claro: fundo principal, evoca natureza */
+    --secondary: #6AB7D6;
+    /* Azul suave: detalhes, ações secundárias */
+    --accent: #F4C430;
+    /* Amarelo quente: botões, CTAs */
+    --neutral-light: #F5E8C7;
+    /* Bege claro: fundos de cartões */
+    --neutral-gray: #E6E6E6;
+    /* Cinza suave: bordas, fundos secundários */
+    --text-primary: #8B6F47;
+    /* Marrom claro: textos, labels */
+    --accent-hover: #E0B02A;
+    /* Amarelo escurecido para hover */
+    --input-border: var(--neutral-gray);
+    --input-focus: var(--secondary);
+    --button-text: var(--text-primary);
+    --input-text: var(--text-primary);
+    /* Texto dos inputs no modo claro */
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* Modo escuro manual (classe .dark) */
+:root.dark {
+    --primary: #4A4A4A;
+    /* Verde mais claro para modo escuro */
+    --secondary: #8AC7E0;
+    /* Azul mais claro para modo escuro */
+    --accent: #F4C430;
+    /* Amarelo mantido para consistência */
+    --neutral-light: #2E2E2E;
+    /* Cinza escuro para fundos */
+    --neutral-gray: #4A4A4A;
+    /* Cinza médio para bordas */
+    --text-primary: #D9C7A3;
+    /* Marrom claro para textos gerais */
+    --accent-hover: #E0B02A;
+    --input-border: var(--neutral-gray);
+    --input-focus: var(--secondary);
+    --button-text: #8B6F47;
+    /* Marrom escuro para texto de botões no modo escuro */
+    --input-text: #333333;
+    /* Cinza escuro para texto de inputs no modo escuro */
+    --shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos globais básicos */
+body {
+    background-color: var(--primary);
+    color: var(--text-primary);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+button {
+    background-color: var(--accent);
+    color: var(--button-text);
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--accent-hover);
+}
+
+input {
+    border: 1px solid var(--input-border);
+    background-color: #FFFFFF;
+    padding: 12px;
+    border-radius: 6px;
+    color: var(--input-text);
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 2px var(--input-focus);
+}
