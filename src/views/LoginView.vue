@@ -11,7 +11,7 @@
           <label for="cpf" class="form-label">CPF</label>
           <input 
             v-model="cpf" 
-            @input="formatCpf" 
+            @input="formatCpfValue" 
             type="text" 
             id="cpf" 
             placeholder="123.456.789-00" 
@@ -49,6 +49,12 @@
   
 <script setup>
 import { ref, onMounted } from 'vue';
+import { formatCpf } from '../utils/formatUtils';
+import { useAuthStore } from '../stores/authStore';
+import { useRouter } from 'vue-router';
+
+const authStore = useAuthStore();
+const router = useRouter();
 
 const cpf = ref('');
 const password = ref('');
@@ -69,22 +75,21 @@ onMounted(() => {
   }
 });
 
-const formatCpf = () => {
-  let value = cpf.value.replace(/\D/g, '');
-  if (value.length <= 11) {
-    value = value.replace(/(\d{3})(\d)/, '$1.$2');
-    value = value.replace(/(\d{3})\.(\d{3})(\d)/, '$1.$2.$3');
-    value = value.replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3-$4');
-    cpf.value = value;
-  }
-};
-
-const handleLogin = () => {
+const handleLogin = async () => {
   if (cpf.value && password.value) {
-    alert('Login realizado com sucesso! CPF: ' + cpf.value);
+    const credentials = {
+      cpf: cpf.value.replace(/\D/g, ''),
+      password: password.value,
+    };
+    await authStore.login(credentials);
+    router.push('/home');
   } else {
     alert('Por favor, preencha todos os campos.');
   }
+};
+
+const formatCpfValue = () => {
+  cpf.value = formatCpf(cpf.value);
 };
 
 const togglePassword = () => {
@@ -161,7 +166,7 @@ const togglePassword = () => {
 }
 
 .password-input {
-  padding-right: 40px; /* Espaço para o botão de toggle */
+  padding-right: 40px;
 }
 
 .password-toggle {

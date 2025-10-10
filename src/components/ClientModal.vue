@@ -1,7 +1,7 @@
 <template>
   <div v-if="show" class="modal-overlay" @click="close">
     <div class="modal-content" @click.stop>
-      <h2>{{ isEdit ? 'Editar Client' : 'Adicionar Novo Client' }}</h2>
+      <h2>{{ isEdit ? 'Editar Cliente' : 'Adicionar Novo Cliente' }}</h2>
       <form @submit.prevent="saveClient">
         <div class="form-group">
           <label for="name">Nome</label>
@@ -18,13 +18,6 @@
             maxlength="14"
             @input="formatCpfValue"
           />
-        </div>
-        <div class="form-group">
-          <label for="perfil">Perfil</label>
-          <select v-model="clientData.perfil" id="perfil" required>
-            <option value="client">Cliente</option>
-            <option value="admin">Administrador</option>
-          </select>
         </div>
         <div class="modal-actions">
           <button type="submit" class="save-button" :disabled="isEdit">Salvar</button>
@@ -55,7 +48,6 @@ const emit = defineEmits(['close', 'save']);
 const clientData = ref({
   name: '',
   cpf: '',
-  perfil: 'client',
 });
 
 const isEdit = ref(false);
@@ -82,7 +74,7 @@ const close = () => {
 };
 
 const saveClient = () => {
-  if (clientData.value.name && clientData.value.cpf && clientData.value.perfil) {
+  if (clientData.value.name && clientData.value.cpf) {
     // Emite apenas os números do CPF
     const dataToEmit = {
       ...clientData.value,

@@ -52,5 +52,9 @@ export const useTreatmentsStore = defineStore('treatments', () => {
         }
     };
 
-    return { treatments, loadTreatments, add, edit, remove };
+    const reset = () => {
+        treatments.value = [];
+    };
+
+    return { treatments, loadTreatments, add, edit, remove, reset };
 });

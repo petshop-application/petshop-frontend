@@ -39,7 +39,7 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted, computed } from 'vue';
+import { ref, watch, onMounted, computed, onBeforeUnmount } from 'vue';
 import { useClientsStore } from '../stores/clientsStore';
 import { usePetsStore } from '../stores/petsStore';
 
@@ -106,6 +106,12 @@ const savePet = () => {
     alert('Preencha todos os campos!');
   }
 };
+
+onBeforeUnmount(() => {
+  clientsStore.reset();
+  petsStore.reset();
+});
+
 </script>
 
 <style scoped>

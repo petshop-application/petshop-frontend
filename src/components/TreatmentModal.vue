@@ -57,7 +57,7 @@
 </template>
 
 <script setup>
-import { ref, watch, computed, onMounted } from 'vue';
+import { ref, watch, computed, onMounted, onBeforeUnmount } from 'vue';
 import { useClientsStore } from '../stores/clientsStore';
 import { usePetsStore } from '../stores/petsStore';
 
@@ -144,6 +144,12 @@ const saveTreatment = () => {
     alert('Preencha todos os campos!');
   }
 };
+
+onBeforeUnmount(() => {
+  clientsStore.reset();
+  petsStore.reset();
+});
+
 </script>
 
 <style scoped>

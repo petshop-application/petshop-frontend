@@ -60,5 +60,9 @@ export const useClientsStore = defineStore('clients', () => {
         }
     };
 
-    return { clients, loadClients, add, edit, remove };
+    const reset = () => {
+        clients.value = [];
+    };
+
+    return { clients, loadClients, add, edit, remove, reset };
 });

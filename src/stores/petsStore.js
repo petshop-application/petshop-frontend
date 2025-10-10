@@ -64,5 +64,10 @@ export const usePetsStore = defineStore('pets', () => {
         }
     };
 
-    return { pets, breeds, loadPets, loadBreeds, add, edit, remove };
+    const reset = () => {
+        pets.value = [];
+        breeds.value = [];
+    };
+
+    return { pets, breeds, loadPets, loadBreeds, add, edit, remove, reset };
 });

@@ -22,7 +22,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import Header from '../components/HeaderScreen.vue';
 import Table from '../components/TableComponent.vue';
 import PetModal from '../components/PetModal.vue';
@@ -69,6 +69,11 @@ const handleDelete = async (pet) => {
 onMounted(async () => {
   await petsStore.loadPets();
 });
+
+onBeforeUnmount(() => {
+  petsStore.reset();
+});
+
 </script>
 
 <style scoped>

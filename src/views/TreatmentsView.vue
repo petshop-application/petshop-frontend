@@ -22,7 +22,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import Header from '../components/HeaderScreen.vue';
 import Table from '../components/TableComponent.vue';
 import TreatmentModal from '../components/TreatmentModal.vue';
@@ -70,6 +70,11 @@ const handleDelete = async (treatment) => {
 onMounted(async () => {
   await treatmentsStore.loadTreatments();
 });
+
+onBeforeUnmount(() => {
+  treatmentsStore.reset();
+});
+
 </script>
 
 <style scoped>

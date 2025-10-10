@@ -22,7 +22,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import Header from '../components/HeaderScreen.vue';
 import Table from '../components/TableComponent.vue';
 import ClientModal from '../components/ClientModal.vue';
@@ -35,7 +35,6 @@ const columns = [
   { key: 'name', label: 'Nome' },
   { key: 'cpf', label: 'CPF' },
   { key: 'createdAt', label: 'Data do Cadastro' },
-  { key: 'perfil', label: 'Perfil' },
 ];
 
 const showModal = ref(false);
@@ -77,6 +76,11 @@ const handleDelete = async (client) => {
 onMounted(async () => {
   await clientsStore.loadClients();
 });
+
+onBeforeUnmount(() => {
+  clientsStore.reset();
+});
+
 </script>
 
 <style scoped>

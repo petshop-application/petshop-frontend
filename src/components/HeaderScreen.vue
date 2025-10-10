@@ -8,7 +8,7 @@
       <!-- Menu -->
       <nav class="menu">
         <router-link to="/home" class="menu-item">Home</router-link>
-        <router-link to="/clients" class="menu-item">Clientes</router-link>
+        <router-link v-if="authStore?.user?.perfil === 'admin'" to="/clients" class="menu-item">Clientes</router-link>
         <router-link to="/pets" class="menu-item">Pets</router-link>
         <router-link to="/treatments" class="menu-item">Atendimentos</router-link>
         <router-link to="/about" class="menu-item">Sobre</router-link>
@@ -30,7 +30,9 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
+import { useAuthStore } from '../stores/authStore';
 
+const authStore = useAuthStore();
 const isDarkMode = ref();
 
 onMounted(() => {
@@ -57,7 +59,7 @@ const toggleTheme = () => {
 // Função de logout
 const router = useRouter();
 const logout = () => {
-  alert('Logout realizado com sucesso!');
+  authStore.logout();
   router.push('/login');
 };
 </script>
