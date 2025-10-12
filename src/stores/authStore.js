@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
-import axios from 'axios';
 import { authLogin, authMe } from '../services/authService';
 
 export const useAuthStore = defineStore('auth', () => {
@@ -10,8 +9,6 @@ export const useAuthStore = defineStore('auth', () => {
     async function restoreSession() {
         if (token.value) {
             try {
-                axios.defaults.headers.common['Authorization'] = `Bearer ${token.value}`;
-
                 const userInfo = await authMe();
                 user.value = userInfo;
             } catch {
@@ -26,9 +23,12 @@ export const useAuthStore = defineStore('auth', () => {
             user.value = loginData.user;
             token.value = loginData.token;
             localStorage.setItem('token', loginData.token);
-            axios.defaults.headers.common['Authorization'] = `Bearer ${loginData.token}`;
         } catch (error) {
-            alert(error.response.data.message);
+            if (error?.response?.data?.message) {
+                alert(error.response.data.message);
+            } else {
+                alert('Ocorreu um erro ao efetuar o login.');
+            }
             throw new Error(error.response.data.message);
         }
     }
@@ -37,7 +37,6 @@ export const useAuthStore = defineStore('auth', () => {
         user.value = null;
         token.value = null;
         localStorage.removeItem('token');
-        delete axios.defaults.headers.common['Authorization'];
     }
 
     return { user, token, login, logout, restoreSession };

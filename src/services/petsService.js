@@ -1,11 +1,11 @@
-import axios from 'axios';
+import api from './api';
 
-const API_URL = import.meta.env.VITE_API_URL + '/pets';
-const BREEDS_URL = import.meta.env.VITE_API_URL + '/breeds';
+const PETS_URL = '/pets';
+const BREEDS_URL = '/breeds';
 
 // Obter todos os pets
 export const getPets = async () => {
-    const response = await axios.get(API_URL);
+    const response = await api.get(PETS_URL);
     return response.data.map(pet => ({
         id: pet.id,
         name: pet.name,
@@ -19,7 +19,7 @@ export const getPets = async () => {
 
 // Adicionar um novo pet
 export const addPet = async (novoPet) => {
-    const response = await axios.post(API_URL, {
+    const response = await api.post(PETS_URL, {
         name: novoPet.name,
         birthday: novoPet.birthday,
         clientId: novoPet.clientId,
@@ -31,7 +31,7 @@ export const addPet = async (novoPet) => {
 
 // Editar um pet
 export const editPet = async (id, updatedPet) => {
-    const response = await axios.put(`${API_URL}/${id}`, {
+    const response = await api.put(`${PETS_URL}/${id}`, {
         name: updatedPet.name,
         birthday: updatedPet.birthday,
         clientId: updatedPet.clientId,
@@ -43,13 +43,13 @@ export const editPet = async (id, updatedPet) => {
 
 // Remover um pet
 export const deletePet = async (id) => {
-    const response = await axios.delete(`${API_URL}/${id}`);
+    const response = await api.delete(`${PETS_URL}/${id}`);
     return response.data;
 };
 
 // Obter raças
 export const getBreeds = async () => {
-    const response = await axios.get(BREEDS_URL);
+    const response = await api.get(BREEDS_URL);
     return response.data.map(breed => ({
         id: breed.id,
         name: breed.description,
