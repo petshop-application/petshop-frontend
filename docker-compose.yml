@@ -1,0 +1,15 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: petshop-frontend
+    ports:
+      - "8080:80"
+    restart: always
+    networks:
+      - petshop-net
+
+networks:
+  petshop-net:
+    external: true
