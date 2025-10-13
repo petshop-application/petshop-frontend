@@ -25,6 +25,7 @@ Para uma melhor experiência de desenvolvimento, instale as ferramentas de desen
   - Ative o [Custom Object Formatter no Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/).
 
 ## Configuração do Projeto
+
 ### Instalação
 Para instalar as dependências do projeto, execute:
 ```bash
@@ -53,6 +54,17 @@ Para verificar e corrigir problemas de código com **ESLint**:
 npm run lint
 ```
 
+## Executando com Docker
+Para rodar o frontend com **Docker**, é necessário que o backend esteja configurado e em execução. Siga os passos abaixo:
+
+1. Certifique-se de que o backend está rodando (consulte o README do backend para instruções).
+2. Execute o comando abaixo para subir o frontend:
+   ```bash
+   sudo docker compose up --build -d
+   ```
+
+A aplicação estará acessível em: `http://localhost:8080`.
+
 ## Usuários de Teste
 A aplicação utiliza autenticação baseada em **JWT** para acessar as telas. Para facilitar os testes, o backend (ao executar os seeders) cria dois usuários de teste que podem ser usados para fazer login no frontend:
 
@@ -69,17 +81,6 @@ A aplicação utiliza autenticação baseada em **JWT** para acessar as telas. P
   - **Descrição**: Possui acesso restrito às telas e funcionalidades destinadas a clientes.
 
 Para usar esses usuários, certifique-se de que o backend está configurado e os seeders foram executados (`npx sequelize-cli db:seed:all`). Acesse a tela de login no frontend e insira o CPF e a senha correspondentes.
-
-## Executando com Docker
-Para rodar o frontend com **Docker**, é necessário que o backend esteja configurado e em execução. Siga os passos abaixo:
-
-1. Certifique-se de que o backend está rodando (consulte o README do backend para instruções).
-2. Execute o comando abaixo para subir o frontend:
-   ```bash
-   sudo docker compose up --build -d
-   ```
-
-A aplicação estará acessível em: `http://localhost`.
 
 ## Estrutura do Projeto
 - **`src/`**: Contém o código-fonte da aplicação (componentes Vue, rotas, estilos, etc.).
