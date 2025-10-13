@@ -69,7 +69,7 @@ const handleSave = async (clientData) => {
 const handleDelete = async (client) => {
   if (confirm(`Deseja remover o client ${client.name}?`)) {
     await clientsStore.remove(client.id);
-    alert('Client removido com sucesso!');
+    alert('Cliente removido com sucesso!');
   }
 };
 

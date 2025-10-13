@@ -21,7 +21,7 @@
           </select>
         </div>
         <div class="form-group">
-          <label for="breedId">Raça (Breed)</label>
+          <label for="breedId">Raça</label>
           <select v-model="petData.breedId" id="breedId" required>
             <option value="" disabled>Selecione uma raça</option>
             <option v-for="breed in breeds" :key="breed.id" :value="breed.id">
